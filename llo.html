@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BALAM TELECOM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { background-color: #000; display: flex; justify-content: center; }
+        .app-container { width: 100%; max-width: 400px; background-color: #f4f4f4; min-height: 100vh; position: relative; }
+        
+        .header { background-color: #1976D2; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: bold; font-size: 18px; }
+        .header-icon { background: rgba(255,255,255,0.3); width: 35px; height: 35px; border-radius: 50%; display: flex; justify-content: center; align-items: center; border: 2px solid #BBDEFB; }
+        .marquee-container { background-color: #000; color: white; padding: 5px; font-size: 14px; }
+        
+        /* Profile Section */
+        .profile-section {
+            background-image: url('https://img.freepik.com/free-vector/blue-curve-background_53876-113112.jpg'); 
+            background-size: cover; background-position: center; height: 220px; display: flex; flex-direction: column; align-items: center; padding-top: 20px; color: white; position: relative;
+        }
+        .profile-section h2 { font-size: 22px; margin-bottom: 15px; text-shadow: 2px 2px 4px black; }
+        
+        .balance-btn { background: white; color: #1976D2; padding: 10px 25px; border-radius: 25px; font-weight: bold; display: flex; align-items: center; gap: 10px; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 200px; justify-content: center; }
+        .time-text { margin-top: 10px; font-size: 14px; text-shadow: 1px 1px 2px black; }
+        
+        .menu-card { background: white; margin: -40px 15px 20px 15px; border-radius: 10px; padding: 25px 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); position: relative; z-index: 10; }
+        .grid-menu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 10px; }
+        .menu-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; cursor: pointer; position: relative; }
+        .icon-box { width: 60px; height: 60px; border: 1.5px solid #333; border-radius: 15px; display: flex; justify-content: center; align-items: center; font-size: 30px; margin-bottom: 8px; background: #fff; }
+        .menu-item span { font-size: 12px; color: #1976D2; font-weight: bold; text-align: center; }
+
+        /* Specific Icon Colors */
+        .fa-mobile-screen { color: #0088cc; } .fa-building-columns { color: #4caf50; } .fa-envelope { color: #ffb300; }
+        .fa-wallet { color: #795548; } .fa-headset { color: #00bcd4; } .fa-gift { color: #d32f2f; } .fa-money-bill-transfer { color: #2E7D32; }
+
+        /* Modal Styles */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 100; }
+        .modal-content { background: white; padding: 20px; border-radius: 10px; width: 300px; text-align: center; }
+        .modal-content h3 { color: #1976D2; margin-bottom: 10px; }
+        .modal-content input, .modal-content select { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 5px; }
+        .btn-group { display: flex; justify-content: space-between; gap: 10px; }
+        .submit-btn { background: #1976D2; color: white; padding: 10px; border: none; border-radius: 5px; width: 100%; cursor: pointer; font-weight: bold; }
+        .close-btn { background: #d32f2f; color: white; padding: 10px; border: none; border-radius: 5px; width: 100%; cursor: pointer; font-weight: bold; }
+
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="header">
+        <div>BALAM TELECOM</div>
+        <div class="header-icon"><i class="fa-solid fa-user"></i></div>
+    </div>
+
+    <div class="marquee-container">
+        <marquee direction="left" scrollamount="4">BALAM TELECOM এ আপনাকে স্বাগতম! ব্যালেন্স অ্যাড করতে নগদ নম্বরে টাকা পাঠান এবং উইথড্র করুন যেকোনো সময়।</marquee>
+    </div>
+
+    <div class="profile-section">
+        <h2>BALAM TELECOM</h2>
+        <div class="balance-btn" onclick="showBalance()">
+            <i class="fa-solid fa-bangladeshi-taka-sign"></i>
+            <span id="balanceText">Tap For Balance</span>
+        </div>
+        <div class="time-text" id="currentTime">00:00:00 PM</div>
+    </div>
+
+    <div class="menu-card">
+        <div class="grid-menu">
+            <div class="menu-item"><div class="icon-box"><i class="fa-solid fa-mobile-screen"></i></div><span>Flexiload</span></div>
+            <div class="menu-item"><div class="icon-box"><i class="fa-solid fa-gift"></i></div><span>Drive Offer</span></div>
+            
+            <!-- Withdraw Button -->
+            <div class="menu-item" onclick="openWithdrawModal()">
+                <div class="icon-box"><i class="fa-solid fa-money-bill-transfer"></i></div>
+                <span>Withdraw</span>
+            </div>
+            
+            <!-- Add Balance (Deposit) Button -->
+            <div class="menu-item" onclick="openDepositModal()">
+                <div class="icon-box"><i class="fa-solid fa-wallet"></i></div>
+                <span>Add Balance</span>
+            </div>
+
+            <!-- Help Button (Telegram Link) -->
+            <div class="menu-item" onclick="window.location.href='https://t.me/Balamdeveloper'">
+                <div class="icon-box"><i class="fa-solid fa-headset"></i></div>
+                <span>Help</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Deposit Modal -->
+<div class="modal" id="depositModal">
+    <div class="modal-content">
+        <h3 style="color: #d32f2f;">ডিপোজিট করুন</h3>
+        <p>টাকা অ্যাড করতে নিচের নগদ নম্বরে সেন্ড মানি করুন:</p>
+        <p style="color: green; font-size: 20px; font-weight: bold; margin: 10px 0;">01327789835</p>
+        <p style="font-size: 12px; color: #666; margin-bottom: 15px;">টাকা পাঠিয়ে অ্যাডমিনের সাথে টেলিগ্রামে যোগাযোগ করুন।</p>
+        <button class="close-btn" onclick="closeDepositModal()">Close</button>
+    </div>
+</div>
+
+<!-- Withdraw Modal -->
+<div class="modal" id="withdrawModal">
+    <div class="modal-content">
+        <h3>টাকা উত্তোলন (Withdraw)</h3>
+        <select id="withdrawMethod">
+            <option value="Bkash">বিকাশ</option>
+            <option value="Nagad">নগদ</option>
+        </select>
+        <input type="number" id="withdrawNumber" placeholder="আপনার নাম্বার দিন">
+        <input type="number" id="withdrawAmount" placeholder="টাকার পরিমাণ (৳)">
+        <div id="w-msg" style="color: green; font-size: 14px; margin-bottom: 10px;"></div>
+        <div class="btn-group">
+            <button class="close-btn" onclick="closeWithdrawModal()">বাতিল</button>
+            <button class="submit-btn" onclick="submitWithdraw()">উত্তোলন</button>
+        </div>
+    </div>
+</div>
+
+<!-- Firebase Script -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+    import { getDatabase, ref, onValue, push, set } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD04xMW-3IKTWiC_lXfbwzrDDW40Ob7ZG4",
+      authDomain: "balam-telecom.firebaseapp.com",
+      databaseURL: "https://balam-telecom-default-rtdb.firebaseio.com",
+      projectId: "balam-telecom",
+      storageBucket: "balam-telecom.firebasestorage.app",
+      messagingSenderId: "935792003514",
+      appId: "1:935792003514:web:eac1c5ab71fde6836cf583"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    let currentBal = 0;
+
+    // Fetch Balance
+    window.showBalance = function() {
+        var btnText = document.getElementById("balanceText");
+        if(btnText.innerText === "Tap For Balance") {
+            const balanceRef = ref(db, 'users/user1/balance');
+            onValue(balanceRef, (snapshot) => {
+                currentBal = snapshot.val() || 0;
+                btnText.innerText = "৳ " + currentBal;
+            });
+            setTimeout(() => { btnText.innerText = "Tap For Balance"; }, 3000);
+        }
+    }
+
+    // Modal Functions
+    window.openDepositModal = () => document.getElementById("depositModal").style.display = "flex";
+    window.closeDepositModal = () => document.getElementById("depositModal").style.display = "none";
+    
+    window.openWithdrawModal = () => {
+        document.getElementById("withdrawModal").style.display = "flex";
+        document.getElementById("w-msg").innerText = "";
+    };
+    window.closeWithdrawModal = () => document.getElementById("withdrawModal").style.display = "none";
+
+    // Withdraw Request Logic
+    window.submitWithdraw = function() {
+        const method = document.getElementById("withdrawMethod").value;
+        const number = document.getElementById("withdrawNumber").value;
+        const amount = document.getElementById("withdrawAmount").value;
+        const msg = document.getElementById("w-msg");
+
+        if(number === "" || amount === "") {
+            msg.style.color = "red";
+            msg.innerText = "সব তথ্য সঠিকভাবে দিন!";
+            return;
+        }
+
+        // Send Request to Firebase
+        const requestRef = push(ref(db, 'withdraw_requests/user1'));
+        set(requestRef, {
+            method: method,
+            number: number,
+            amount: Number(amount),
+            status: "Pending",
+            time: new Date().toLocaleString()
+        }).then(() => {
+            msg.style.color = "green";
+            msg.innerText = "উইথড্র রিকোয়েস্ট সফল হয়েছে!";
+            setTimeout(closeWithdrawModal, 2000);
+            document.getElementById("withdrawNumber").value = "";
+            document.getElementById("withdrawAmount").value = "";
+        });
+    }
+
+    // Live Time
+    setInterval(() => { document.getElementById("currentTime").innerText = new Date().toLocaleTimeString('en-US'); }, 1000);
+</script>
+</body>
+</html>
